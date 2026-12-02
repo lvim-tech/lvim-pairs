@@ -11,41 +11,19 @@
 local config = require("lvim-pairs.config")
 local defs = require("lvim-pairs.defs")
 
--- shared merge (clean array REPLACE) when lvim-utils is installed; the fallback keeps the same
--- semantics so a user pair list always replaces the default wholesale.
-local ok_utils, uu = pcall(require, "lvim-utils.utils")
+-- shared merge (clean array REPLACE): a user pair list always replaces the default wholesale.
+local uu = require("lvim-utils.utils")
 
 local M = {}
 
 ---@type boolean  one-time registration (module maps, highlight bind) done
 local registered = false
 
---- Array-replacing deep merge (mirrors lvim-utils.utils.merge) for a standalone install.
----@param target table
----@param opts? table
----@return table target
-local function merge(target, opts)
-    for k, v in pairs(opts or {}) do
-        if type(v) == "table" and type(target[k]) == "table" and not vim.islist(v) then
-            merge(target[k], v)
-        else
-            target[k] = v
-        end
-    end
-    return target
-end
-
 --- Self-theme LvimPairsFlash + LvimPairsHint from the lvim-utils palette (re-derived on ColorScheme
---- / palette sync); plain links keep them visible without lvim-utils.
+--- / palette sync).
 ---@return nil
 local function set_highlights()
-    local ok_hl, hl = pcall(require, "lvim-utils.highlight")
-    if ok_hl and type(hl.bind) == "function" then
-        hl.bind(require("lvim-pairs.highlights").build)
-    else
-        vim.api.nvim_set_hl(0, "LvimPairsFlash", { link = "IncSearch", default = true })
-        vim.api.nvim_set_hl(0, "LvimPairsHint", { link = "Search", default = true })
-    end
+    require("lvim-utils.highlight").bind(require("lvim-pairs.highlights").build)
 end
 
 --- The <CR>-between-a-pair expr helper, re-exported for the lvim-cmp <CR> fallback handshake.
@@ -60,11 +38,7 @@ end
 ---@return nil
 function M.setup(opts)
     opts = opts or {}
-    if ok_utils then
-        uu.merge(config, opts)
-    else
-        merge(config, opts)
-    end
+    uu.merge(config, opts)
     defs.rebuild() -- fold config.pairs into the shared definition table BEFORE the engines read it
     if registered then
         return
