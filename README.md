@@ -24,7 +24,8 @@ error. The `t`/`f` surrounds prompt for a name through the canonical **lvim-ui**
 Requires **Neovim >= 0.12** and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (the palette +
 the shared merge). [lvim-ts](https://github.com/lvim-tech/lvim-ts) provisions the treesitter parsers
 the quote-context check, autotag and the `t`/`f` surrounds rely on;
-[lvim-ui](https://github.com/lvim-tech/lvim-ui) provides the tag/function name prompt.
+[lvim-ui](https://github.com/lvim-tech/lvim-ui) provides the tag/function name prompt;
+[lvim-cmp](https://github.com/lvim-tech/lvim-cmp) shares `<CR>`. All three are optional.
 
 ## Installation
 
@@ -46,6 +47,8 @@ vim.pack.add({
 })
 require("lvim-pairs").setup({})
 ```
+
+lvim-pack installs the required plugins by itself (from `lua/lvim-pairs/pack.lua`); with any other manager list them as above.
 
 ## Autopairs
 

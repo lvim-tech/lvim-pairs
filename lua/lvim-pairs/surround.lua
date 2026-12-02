@@ -71,7 +71,7 @@ end
 
 --- Prompt for a name through the canonical lvim-ui input (never vim.fn.input); `done(value)` runs
 --- with the trimmed non-empty value, or not at all on cancel/empty. Falls back to a notify when
---- lvim-ui is somehow absent (the plugin still loads).
+--- lvim-ui (optional) is absent.
 ---@param title string
 ---@param done fun(value: string)
 ---@return nil

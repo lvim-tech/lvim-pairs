@@ -35,6 +35,7 @@ an error. The `t` and `f` surrounds prompt for a name through lvim-ui.
   - lvim-utils                (palette flash + shared merge)
   - lvim-ts    (optional)     parsers for the quote check / autotag / t,f
   - lvim-ui    (optional)     the tag / function name prompt
+  - lvim-cmp   (optional)     shares <CR> with its confirm
 
 ==============================================================================
 3. SETUP                                                        *lvim-pairs-setup*

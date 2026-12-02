@@ -2,7 +2,7 @@
 -- Diagnoses what makes the three engines misbehave invisibly: a missing treesitter parser (quotes
 -- would pair inside strings, tags would not close/rename), an absent lvim-ui (the `t`/`f` prompted
 -- surrounds have nowhere to ask), a surround key (`ys`/`ds`/`cs`) mapped over by another plugin, and
--- the lvim-utils dependency state (palette flash + array-replace merge, both with fallbacks).
+-- the lvim-utils dependency state (palette flash + array-replace merge).
 -- Read-only reporting — never mutates config or state.
 --
 ---@module "lvim-pairs.health"
@@ -44,7 +44,7 @@ function M.check()
     if ok_utils and ok_hl and type(hl.bind) == "function" then
         health.ok("lvim-utils found (palette flash + array-replace merge)")
     else
-        health.warn("lvim-utils not found — flash links to IncSearch, merge falls back to the bundled one")
+        health.error("lvim-utils not found — lvim-pairs requires it")
     end
 
     if pcall(require, "lvim-ui") then
